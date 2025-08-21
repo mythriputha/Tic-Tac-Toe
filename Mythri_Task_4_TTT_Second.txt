@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 120px;
+            padding-top: 50px;
+            height: 100vh;
+            background: url('https://thegadgetflow.com/wp-content/uploads/2020/06/SunnyLife-Lucite-Tic-Tac-Toe-Transparent-Board-Game-02-1200x900.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        h1 {
+            font-size: 40px;
+            margin-bottom: 20px;
+            color: #424444;
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            grid-template-rows: repeat(3, 100px);
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .cell {
+            width: 100px;
+            height: 100px;
+            background: #e0e6e9;
+            font-size: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 1.5px solid #726f6f;
+            color: #726f6f;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            border: none;
+            background: #5cb3ee;
+            color: rgb(255, 255, 255);
+        }
+
+        button:hover {
+            background: #a4c3da;
+        }
+
+        #msg {
+            display: none;
+            margin: 15px;
+            font-weight: bold;
+            color: rgb(135, 54, 182);
+            font-weight: bolder;
+            font-size: 20px;
+        }
+
+        #players {
+        margin-bottom: 20px;
+        }
+
+        
+
+    </style>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+</head>
+<body>
+    
+    <h1>Tic Tac Toe</h1>
+
+    <div id="players"></div>
+
+    <!--<div style="display: flex; gap: 30px;justify-content: center;">-->
+    
+    <div class="board" id="board">
+
+    <div class="cell"></div>
+    <div class="cell"></div>
+    <div class="cell"></div>
+    <div class="cell"></div>
+    <div class="cell"></div>
+    <div class="cell"></div>
+    <div class="cell"></div>
+    <div class="cell"></div>
+    <div class="cell"></div>
+
+    </div>
+
+    <p id="msg"></p>
+
+    <!--</div>-->
+
+    <button id="restart">Restart</button>
+
+    <script>
+
+        let p1 = localStorage.getItem('Player-1') || 'Player 1';
+        let p2 = localStorage.getItem('Player-2') || 'Player 2';
+        document.getElementById('players').innerHTML = '<strong>' + p1 + '</strong> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;' + '<strong>' + p2 + '</strong>';
+
+        
+
+        let p = ['X', 'O'], turn=0;
+        let winPatterns = [
+            [0,1,2], [3,4,5], [6,7,8],
+            [0,3,6], [1,4,7], [2,5,8],
+            [0,4,8], [2,4,6]
+        ];
+
+        function checkWin() {
+            let cells = $('.cell').map((i,c) => $(c).text()).get();
+            for (let [a, b, c] of winPatterns) {
+                if (cells[a] && cells[a] === cells[b] && cells[a] === cells[c]) {
+                    $('#msg').text(cells[a] === 'X' ? p1 + ' won the game' : p2 + ' won the game').show();
+                    $('.cell').css('pointer-events', none);
+                    return true;
+                }
+
+        }
+
+        if (cells.every(v => v !== '')) {
+            $('#msg').text('The game is draw').show();
+            return true;
+        }
+        //return false;
+    }
+
+    $('.cell').click(function() {
+        if (!$(this).text() && !$('#msg').is(':visible')) {
+            $(this).text(p[turn % 2]);
+            turn++;
+            checkWin();
+        }
+    });
+
+    $('#restart').click(function() {
+        $('.cell').text('').css('pointer-events', 'auto');
+        $('#msg').hide();
+        turn = 0;
+    });
+
+    </script>
+
+
+
+        <!--let p=['X', 'O'], turn=0, cells=$('.cell');
+        let arr = cells.get();
+        let win=[[0,1,2], [3,4,5], [6,7,8], [0,3,6], [1,4,7], [2,5,8], [0,4,8], [2,4,6]];
+
+        function check() {
+            for(let [a, b, c] of win) {
+                if(arr[a].innerText && arr[a].innerText === arr[b].innerText && arr[a].innerText === arr[c].innerText) {
+                    $('#msg').text(arr[a].innerText === 'X' ? 'X won the game' : 'O won the game').show();
+                    cells.css('pointer-events',none); return;
+                }
+            }
+            if(arr.every(c => c.innerText))
+            $('#msg').text('The game is drawn').show();
+        }
+
+        cells.click(function() {
+            if(!this.innerText && !$('#msg').is(':visible')) {
+                this.innerText = p[turns%2]; turn++; check();
+            }
+        });
+
+        $('#restart').click(() => {cells.text('').css('pointer-events', 'auto');
+            $('#msg').hide();
+            turn = 0;
+        });-->
+
+
+</body>
+</html>
